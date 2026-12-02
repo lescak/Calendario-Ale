@@ -10,7 +10,7 @@ const regalos = [
   { day: 23,  size: 'size-2x1', type: 'gift',   color: 'bg-green-deep',   url: 'dias/dia-23.html' },
   { day: 4, size: 'size-1x1', type: 'letter',   color: '',   url: 'dias/dia-4.html' },
   { day: 16,  size: 'size-1x1', type: 'gift',   color: 'bg-green-bright',     url: 'dias/dia-16.html' },
-  { day: 2, size: 'size-1x1', type: 'gift',   color: 'bg-red-bright', url: 'dias/dia-2.html' },
+  { day: 2, size: 'size-1x1', type: 'gift',   color: 'bg-red-bright', url: '' },
   { day: 11,  size: 'size-1x2', type: 'gift',   color: 'bg-red-wine',   url: 'dias/dia-11.html' },
   { day: 24, size: 'size-2x2', type: 'gift', color: 'bg-gold',                url: 'dias/dia-24.html' },
   { day: 7, size: 'size-1x1', type: 'gift',   color: 'bg-green-deep',     url: 'dias/dia-7.html' },
@@ -72,7 +72,7 @@ regalos.forEach(item => {
     card.href = '#';
     card.addEventListener('click', (e) => {
       e.preventDefault();
-      mostrarAviso(`Este regalo se abre el ${item.day} de diciembre ❤️`);
+      mostrarAviso(`Este regalo se abre el ${item.day} de diciembre`);
     });
   }
 
