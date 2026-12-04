@@ -4,11 +4,11 @@ const regalos = [
   { day: 13,  size: 'size-2x2', type: 'gift',   color: 'bg-gold', url: 'dias/dia-13.html' },
   { day: 8,  size: 'size-2x1', type: 'letter',   color: '', url: 'dias/dia-8.html' },
   { day: 1, size: 'size-1x1', type: 'gift',   color: 'bg-green-bright',     url: 'dias/dia-1.html' },
-  { day: 5,  size: 'size-1x1', type: 'gift',   color: 'bg-red-bright',   url: 'dias/dia-5.html' },
+  { day: 5,  size: 'size-1x1', type: 'gift',   color: 'bg-red-bright',   url: 'dias/dia-5.html', password: 'libertad' },
 
   // Bloque 2
   { day: 23,  size: 'size-2x1', type: 'gift',   color: 'bg-green-deep',   url: 'dias/dia-23.html' },
-  { day: 4, size: 'size-1x1', type: 'letter',   color: '',   url: 'dias/dia-4.html' },
+  { day: 4, size: 'size-1x1', type: 'letter',   color: '',   url: 'dias/dia-4.html', password: 'sin fin' },
   { day: 16,  size: 'size-1x1', type: 'gift',   color: 'bg-green-bright',     url: 'dias/dia-16.html' },
   { day: 2, size: 'size-1x1', type: 'gift',   color: 'bg-red-bright', url: 'dias/dia-2.html' },
   { day: 11,  size: 'size-1x2', type: 'gift',   color: 'bg-red-wine',   url: 'dias/dia-11.html' },
@@ -41,6 +41,13 @@ const hoy = new Date();
 const esDiciembre = hoy.getMonth() === 11;
 const diaActual = esDiciembre ? hoy.getDate() : 0;
 
+const passwordModal = document.getElementById('password-modal');
+const modalTitle = document.getElementById('modal-title');
+const passwordInput = document.getElementById('password-input');
+const modalCancel = document.getElementById('modal-cancel');
+const modalSubmit = document.getElementById('modal-submit');
+let regaloSeleccionado = null;
+
 const grid = document.getElementById('grid');
 const toast = document.getElementById('toast');
 let toastTimeout;
@@ -52,10 +59,49 @@ function mostrarAviso(mensaje) {
   toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
+function abrirModalPassword(item) {
+  regaloSeleccionado = item;
+  modalTitle.textContent = `Regalo del día ${item.day}`;
+  passwordInput.value = '';
+  passwordModal.classList.add('show');
+  setTimeout(() => passwordInput.focus(), 100);
+}
+
+function cerrarModalPassword() {
+  passwordModal.classList.remove('show');
+  regaloSeleccionado = null;
+}
+
+function verificarPassword() {
+  if (!regaloSeleccionado) return;
+  
+  // Compara ignorando espacios extra al inicio o final
+  if (passwordInput.value.trim() === regaloSeleccionado.password) {
+    sessionStorage.setItem(`desbloqueado_dia_${regaloSeleccionado.day}`, 'true');
+    window.location.href = regaloSeleccionado.url;
+  } else {
+    mostrarAviso('Contraseña incorrecta, intenta de nuevo');
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+}
+
+modalCancel.addEventListener('click', cerrarModalPassword);
+modalSubmit.addEventListener('click', verificarPassword);
+passwordInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') verificarPassword();
+  if (e.key === 'Escape') cerrarModalPassword();
+});
+passwordModal.addEventListener('click', (e) => {
+  if (e.target === passwordModal) cerrarModalPassword();
+});
+
 // Renderizar las tarjetas en el orden exacto
 regalos.forEach(item => {
   const estaDesbloqueado = MODO_PRUEBA || (esDiciembre && item.day <= diaActual);
   const esHoy = esDiciembre && item.day === diaActual;
+  const tienePassword = Boolean(item.password && item.password.trim() !== '');
+  const yaAdivinoPassword = sessionStorage.getItem(`desbloqueado_dia_${item.day}`) === 'true';
 
   const card = document.createElement('a');
   card.className = [
@@ -67,7 +113,15 @@ regalos.forEach(item => {
   ].filter(Boolean).join(' ');
 
   if (estaDesbloqueado) {
-    card.href = item.url;
+    if (tienePassword && !yaAdivinoPassword) {
+      card.href = '#';
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        abrirModalPassword(item);
+      });
+    } else {
+      card.href = item.url;
+    }
   } else {
     card.href = '#';
     card.addEventListener('click', (e) => {
@@ -76,8 +130,8 @@ regalos.forEach(item => {
     });
   }
 
+  // ... (mantén exactamente igual tu código de innerHTML para letter y gift)
   if (item.type === 'letter') {
-    // Solapa del sobre + sello de corazón rojo exactamente como en tu boceto
     card.innerHTML = `
       <svg class="letter-svg" viewBox="0 0 200 120" preserveAspectRatio="none">
         <polyline points="8,8 100,66 192,8" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -89,7 +143,6 @@ regalos.forEach(item => {
       <span class="day-number">${item.day}</span>
     `;
   } else {
-    // Regalo con listón horizontal y vertical de extremo a extremo
     card.innerHTML = `
       <span class="ribbon-v"></span>
       <span class="ribbon-h"></span>
@@ -100,7 +153,6 @@ regalos.forEach(item => {
 
   grid.appendChild(card);
 });
-
 // Lluvia sutil de corazones cayendo
 const canvas = document.getElementById('hearts-canvas');
 const ctx = canvas.getContext('2d');
