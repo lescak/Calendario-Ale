@@ -30,7 +30,7 @@ const regalos = [
   { day: 18, size: 'size-2x1', type: 'letter', color: '',                url: 'dias/dia-18.html' },
   { day: 10, size: 'size-1x1', type: 'gift',   color: 'bg-red-bright',   url: 'dias/dia-10.html' },
   { day: 14, size: 'size-1x2', type: 'gift',   color: 'bg-green-bright', url: 'dias/dia-14.html' },
-  { day: 6,  size: 'size-2x1', type: 'gift',   color: 'bg-green-deep',   url: 'dias/dia-6.html', password: "un minuto" },
+  { day: 6,  size: 'size-2x1', type: 'gift',   color: 'bg-green-deep',   url: 'dias/dia-6.html', password: 'un minuto' },
   { day: 22, size: 'size-1x1', type: 'gift',   color: 'bg-red-wine',     url: 'dias/dia-22.html' }
 ];
 
