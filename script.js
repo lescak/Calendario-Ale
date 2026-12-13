@@ -2,7 +2,7 @@
 const regalos = [
   // Bloque 1
   { day: 13,  size: 'size-2x2', type: 'gift',   color: 'bg-gold', url: 'dias/dia-13.html' },
-  { day: 8,  size: 'size-2x1', type: 'letter',   color: '', url: 'dias/dia-8.html' },
+  { day: 8,  size: 'size-2x1', type: 'letter',   color: '', url: 'dias/dia-8.html', password: 'inefable' },
   { day: 1, size: 'size-1x1', type: 'gift',   color: 'bg-green-bright',     url: 'dias/dia-1.html' },
   { day: 5,  size: 'size-1x1', type: 'gift',   color: 'bg-red-bright',   url: 'dias/dia-5.html', password: 'libertad' },
 
